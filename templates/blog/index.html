@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">Последние записи</h1>
+    
+    {% for post in posts %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="card-title h4">
+                    <a href="{% url 'blog:post_detail' post.id %}" class="text-decoration-none">
+                        {{ post.location }} - {{ post.date }}
+                    </a>
+                </h2>
+                <p class="card-text">{{ post.text|truncatewords:20 }}</p>
+                <a href="{% url 'blog:post_detail' post.id %}" class="btn btn-primary">Читать далее</a>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}
