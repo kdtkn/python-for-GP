@@ -1,0 +1,17 @@
+{% extends 'books/base.html' %}
+{% load book_filters %}
+
+{% block title %}Список книг{% endblock %}
+
+{% block content %}
+    <h1>Список книг</h1>
+    {% for book in books %}
+        <article class="book">
+            <h2>{{ book.title }}</h2>
+            <p class="author">{{ book.author }}</p>
+            <p class="price">{{ book.price|format_price }}</p>
+        </article>
+    {% empty %}
+        <p>Список книг пока пуст.</p>
+    {% endfor %}
+{% endblock %}

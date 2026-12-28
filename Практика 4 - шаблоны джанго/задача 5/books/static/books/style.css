@@ -1,0 +1,60 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f2ed;
+    color: #242d27;
+    margin: 0;
+    padding: 32px 16px;
+}
+
+main {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+.book {
+    background-color: white;
+    padding: 28px;
+    border: 1px solid #d5d9d3;
+    border-radius: 12px;
+}
+
+.book h2 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.author {
+    color: #57665e;
+}
+
+.price {
+    color: #245c42;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+header, footer {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 0;
+}
+
+header a {
+    color: #245c42;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.book {
+    margin-bottom: 16px;
+}
+
+footer {
+    color: #57665e;
+}

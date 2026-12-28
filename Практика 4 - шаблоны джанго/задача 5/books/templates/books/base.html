@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Книги{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    {% include 'books/includes/header.html' %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'books/includes/footer.html' %}
+</body>
+</html>
