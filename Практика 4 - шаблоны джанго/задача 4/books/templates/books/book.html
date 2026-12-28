@@ -1,0 +1,22 @@
+{% load static %}
+{% load book_filters %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ book.title }}</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    <main>
+        <h1>Карточка книги</h1>
+        <article class="book">
+            <h2>{{ book.title }}</h2>
+            <p class="author">{{ book.author }} · {{ book.year }}</p>
+            <p>{{ book.description }}</p>
+            <p class="price">{{ book.price|format_price }}</p>
+        </article>
+    </main>
+</body>
+</html>
