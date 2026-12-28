@@ -1,0 +1,10 @@
+<h3>{{ pokemon.name }}</h3>
+<p>Типы: {{ pokemon.types|join:", " }}</p>
+<p>Вес: {{ pokemon.weight }} кг</p>
+<p>Рост: {{ pokemon.height }} м</p>
+<p>Способности: {{ pokemon.abilities|join:", " }}</p>
+<ul>
+    {% for name, value in pokemon.stats.items %}
+        <li>{{ name }}: {{ value }}</li>
+    {% endfor %}
+</ul>

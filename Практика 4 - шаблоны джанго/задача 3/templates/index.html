@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Менеджер команды</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px;
+               margin: 30px auto; padding: 0 15px; }
+        input, button, select { padding: 8px; margin: 4px 0; }
+        .pokemon { border: 1px solid #ccc; padding: 12px;
+                   margin: 12px 0; border-radius: 6px; }
+        .message { background: #e8f4ff; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Менеджер команды Pokémon</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">Имя покемона:</label>
+        <input id="name" name="name" placeholder="pikachu" required>
+        <button name="action" value="add">Добавить</button>
+        <button name="action" value="search">Найти</button>
+    </form>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    {% if found %}
+        <h2>Результат поиска</h2>
+        <div class="pokemon">
+            {% include "pokemon.html" with pokemon=found %}
+        </div>
+    {% endif %}
+
+    <h2>Моя команда ({{ team|length }})</h2>
+
+    {% for name, pokemon in team.items %}
+        <div class="pokemon">
+            {% include "pokemon.html" %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="name" value="{{ name }}">
+                <button name="action" value="remove">Удалить</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Команда пока пуста.</p>
+    {% endfor %}
+
+    <h2>Тренировочный бой</h2>
+    {% if team|length >= 2 %}
+        <form method="post">
+            {% csrf_token %}
+            <label for="first">Первый покемон:</label>
+            <select id="first" name="first">
+                {% for name in team %}
+                    <option value="{{ name }}">{{ name }}</option>
+                {% endfor %}
+            </select>
+            <label for="second">Второй покемон:</label>
+            <select id="second" name="second">
+                {% for name in team %}
+                    <option value="{{ name }}">{{ name }}</option>
+                {% endfor %}
+            </select>
+            <button name="action" value="battle">Начать бой</button>
+        </form>
+    {% else %}
+        <p>Добавьте хотя бы двух покемонов.</p>
+    {% endif %}
+</body>
+</html>
