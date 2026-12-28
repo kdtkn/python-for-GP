@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dog API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        input { padding: 8px; width: min(320px, 90%); }
+        button { padding: 8px 12px; }
+        .photos { display: flex; flex-wrap: wrap; gap: 20px; }
+        img { width: 240px; height: 180px; object-fit: cover; }
+        .error { color: #b22222; }
+    </style>
+</head>
+<body>
+    <h1>Породы собак</h1>
+    <form method="get">
+        <label for="breeds">Введите породы через запятую:</label>
+        <input id="breeds" name="breeds" type="text"
+               placeholder="african, chow, dingo" value="{{ selected }}">
+        <button type="submit">Показать фотографии</button>
+    </form>
+
+    {% for error in errors %}
+        <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    {% if images %}
+        <h2>Фотографии собак</h2>
+        <div class="photos">
+            {% for image in images %}
+                <div>
+                    <h3>{{ image.breed }}</h3>
+                    <img src="{{ image.url }}" alt="Фото {{ image.breed }}">
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2>Список пород</h2>
+    <ol>
+        {% for breed in breeds %}
+            <li>{{ breed }}</li>
+        {% endfor %}
+    </ol>
+</body>
+</html>
